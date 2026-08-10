@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milan Ilić — IT Business Analyst / Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e12;
+    --surface:#10161d;
+    --surface-2:#141b23;
+    --line:#212b35;
+    --line-soft:#182029;
+    --text:#dce4ea;
+    --text-dim:#8091a0;
+    --text-faint:#4d5c6a;
+    --cyan:#5eead4;
+    --cyan-dim:#2f6b62;
+    --amber:#f5a524;
+    --amber-dim:#7a5518;
+    --font-display:'Chakra Petch', sans-serif;
+    --font-body:'IBM Plex Sans', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+    --maxw:860px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(94,234,212,0.05), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(245,165,36,0.04), transparent 45%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(94,234,212,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(94,234,212,0.025) 1px, transparent 1px);
+    background-size:42px 42px;
+    pointer-events:none;
+    z-index:0;
+    mask-image:linear-gradient(to bottom, black, transparent 70%);
+    animation:gridDrift 30s linear infinite;
+  }
+  @keyframes gridDrift{
+    0%{ background-position:0 0, 0 0; }
+    100%{ background-position:42px 84px, 42px 84px; }
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:64px 28px 100px;
+  }
+
+  /* ---------- header / status bar ---------- */
+  header{ margin-bottom:56px; }
+
+  .boot-line{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.12em;
+    color:var(--cyan);
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+    opacity:0.85;
+  }
+  .boot-line .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 8px 1px rgba(94,234,212,0.7);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:1; transform:scale(1); }
+    50%{ opacity:0.4; transform:scale(0.8); }
+  }
+
+  h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(2.4rem, 6vw, 3.6rem);
+    letter-spacing:0.01em;
+    margin:0 0 6px;
+    color:#f2f6f8;
+  }
+
+  .role-line{
+    font-family:var(--font-mono);
+    font-size:14px;
+    letter-spacing:0.08em;
+    color:var(--amber);
+    text-transform:uppercase;
+    margin:0 0 22px;
+  }
+  .role-line span.sep{ color:var(--text-faint); margin:0 8px; }
+
+  .meta-row{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:6px; }
+  .chip{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--text-dim);
+    border:1px solid var(--line);
+    background:var(--surface);
+    padding:6px 12px;
+    border-radius:3px;
+    letter-spacing:0.02em;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    transition:border-color .15s ease, color .15s ease, transform .15s ease;
+  }
+  a.chip:hover{ border-color:var(--cyan-dim); color:var(--cyan); transform:translateY(-2px); }
+  .chip .k{ color:var(--text-faint); }
+
+  /* ---------- reveal-on-load header stagger ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .7s cubic-bezier(.16,.8,.3,1), transform .7s cubic-bezier(.16,.8,.3,1);
+    transition-delay:var(--d, 0s);
+  }
+  .reveal.visible{ opacity:1; transform:none; }
+
+  .cursor-blk{
+    display:inline-block;
+    width:7px; height:14px;
+    background:var(--cyan);
+    vertical-align:-2px;
+    margin-left:2px;
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* ---------- section framing ---------- */
+  section{ margin-bottom:52px; }
+
+  button.sec-label{ all:unset; cursor:pointer; display:flex; align-items:center; box-sizing:border-box; width:100%; }
+  button.sec-label:focus-visible{ outline:2px solid var(--cyan); outline-offset:3px; border-radius:2px; }
+
+  .sec-label{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    gap:12px;
+    margin-bottom:20px;
+    opacity:0;
+    transform:translateX(-10px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .sec-label.visible{ opacity:1; transform:none; }
+  .sec-label b{ color:var(--cyan); font-weight:500; }
+  .sec-label .ind{ color:var(--amber); font-family:var(--font-mono); font-size:11px; }
+  .sec-label .lbl-text{ transition:color .15s ease; }
+  button.sec-label:hover .lbl-text{ color:var(--text); }
+  .sec-label::after{
+    content:"";
+    height:1px;
+    flex:1;
+    background:linear-gradient(90deg, var(--line), transparent);
+  }
+
+  /* ---------- summary ---------- */
+  .summary{
+    display:none;
+    font-family:var(--font-body);
+    font-size:16.5px;
+    color:var(--text);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-left:2px solid var(--cyan-dim);
+    border-radius:4px;
+    padding:24px 26px;
+  }
+  .summary.open{ display:block; animation:fadeIn .35s ease; }
+  @keyframes fadeIn{ from{ opacity:0; } to{ opacity:1; } }
+  .summary p{ margin:0 0 14px; }
+  .summary p:last-child{ margin-bottom:0; }
+  .summary .hl{ color:var(--cyan); font-weight:500; }
+
+  /* ---------- experience trace timeline ---------- */
+  .timeline{
+    display:none;
+    position:relative;
+    padding-left:30px;
+  }
+  .timeline.open{ display:block; animation:fadeIn .35s ease; }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:5px;
+    top:6px;
+    bottom:6px;
+    width:2px;
+    background:linear-gradient(to bottom, var(--cyan-dim), var(--line) 85%, transparent);
+  }
+  .timeline::after{
+    content:"";
+    position:absolute;
+    left:5px;
+    top:6px;
+    width:2px;
+    height:var(--trace,0%);
+    background:linear-gradient(to bottom, var(--cyan), var(--cyan-dim));
+    box-shadow:0 0 6px 0 rgba(94,234,212,0.6);
+    transition:height .15s linear;
+  }
+
+  .role{ position:relative; padding-bottom:38px; }
+  .role:last-child{ padding-bottom:0; }
+
+  .role::before{
+    content:"";
+    position:absolute;
+    left:-30px;
+    top:5px;
+    width:12px; height:12px;
+    border-radius:50%;
+    background:var(--bg);
+    border:2px solid var(--cyan-dim);
+    z-index:2;
+  }
+  .role.current::before{
+    border-color:var(--cyan);
+    box-shadow:0 0 0 3px rgba(94,234,212,0.12), 0 0 10px 1px rgba(94,234,212,0.5);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+
+  .role-body{ display:none; min-height:1.4em; }
+  .role-body.open{ display:block; animation:fadeIn .3s ease; }
+
+  .role-head{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:8px 20px;
+    margin-bottom:4px;
+  }
+
+  button.role-title{ all:unset; cursor:pointer; display:flex; align-items:center; gap:8px; box-sizing:border-box; }
+  button.role-title:focus-visible{ outline:2px solid var(--cyan); outline-offset:3px; border-radius:2px; }
+
+  .role-title{
+    font-family:var(--font-display);
+    font-size:19px;
+    font-weight:600;
+    color:#f2f6f8;
+  }
+  .role-title .ind{ color:var(--amber); font-family:var(--font-mono); font-size:14px; width:1.1em; flex-shrink:0; }
+  .role.current .role-title .ind{ visibility:hidden; }
+  .role-date{ font-family:var(--font-mono); font-size:12px; color:var(--text-faint); white-space:nowrap; }
+  .role-org{ font-family:var(--font-mono); font-size:12.5px; color:var(--amber); margin-bottom:12px; letter-spacing:0.02em; }
+  .role-org .loc{ color:var(--text-faint); }
+
+  .role ul{ margin:0; padding-left:18px; color:var(--text-dim); font-size:14.5px; }
+  .role ul li{ margin-bottom:6px; }
+  .role ul li::marker{ color:var(--cyan-dim); }
+
+  .role .note{
+    margin-top:12px;
+    padding:14px 16px;
+    background:var(--surface);
+    border:1px solid var(--line-soft);
+    border-radius:4px;
+    font-size:14px;
+    color:var(--text-dim);
+  }
+  .role .note b{ color:var(--cyan); font-weight:500; }
+
+  /* ---------- stack ---------- */
+  .stack-group{ margin-bottom:22px; }
+  .stack-group:last-child{ margin-bottom:0; }
+  .stack-group h3{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    margin:0 0 10px;
+    font-weight:500;
+  }
+  .tags{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--text);
+    background:var(--surface);
+    border:1px solid var(--line);
+    padding:6px 12px;
+    border-radius:3px;
+    opacity:0;
+    transform:translateY(8px) scale(.96);
+    transition:opacity .45s ease var(--td,0s), transform .45s ease var(--td,0s), border-color .15s ease, transform .15s ease, box-shadow .2s ease;
+  }
+  .tag.visible{ opacity:1; transform:none; }
+  .tag:hover{ border-color:var(--cyan-dim); transform:translateY(-2px); box-shadow:0 4px 14px -4px rgba(94,234,212,0.35); }
+  .tag.amber:hover{ border-color:var(--amber-dim); box-shadow:0 4px 14px -4px rgba(245,165,36,0.3); }
+
+  /* ---------- footer ---------- */
+  footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px;
+    padding-top:28px;
+    border-top:1px solid var(--line);
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--text-faint);
+  }
+  footer a{ color:var(--text-dim); text-decoration:none; }
+  footer a:hover{ color:var(--cyan); }
+
+  /* ---------- print button ---------- */
+  .print-btn{
+    position:fixed;
+    top:26px;
+    right:26px;
+    z-index:10;
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.05em;
+    color:var(--bg);
+    background:var(--cyan);
+    border:none;
+    padding:10px 16px;
+    border-radius:3px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    box-shadow:0 4px 16px rgba(94,234,212,0.15);
+    transition:transform .15s ease, box-shadow .15s ease;
+    animation:btnIn .5s cubic-bezier(.16,.8,.3,1) .3s both;
+  }
+  @keyframes btnIn{ from{ opacity:0; transform:translateY(-8px); } to{ opacity:1; transform:none; } }
+  .print-btn:hover{ transform:translateY(-1px); box-shadow:0 6px 20px rgba(94,234,212,0.25); }
+  .print-btn:focus-visible, a:focus-visible, .tag:focus-visible{
+    outline:2px solid var(--cyan);
+    outline-offset:2px;
+  }
+
+  @media (max-width:600px){
+    .print-btn{ top:16px; right:16px; padding:9px 12px; font-size:11px; }
+    .print-btn span.lbl{ display:none; }
+    .wrap{ padding:80px 18px 70px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .boot-line .dot, .role.current::before, body::before, .cursor-blk, .print-btn{ animation:none; }
+    .reveal, .sec-label, .tag{ opacity:1; transform:none; transition:none; }
+    .timeline::after{ transition:none; }
+    .summary.open, .timeline.open, .role-body.open{ animation:none; }
+  }
+
+  /* ---------- print stylesheet ---------- */
+  @media print{
+    .print-btn{ display:none; }
+    body::before{ display:none; }
+    body{ background:#fff; color:#111; }
+    .wrap{ max-width:100%; padding:0 8px; }
+    .boot-line{ color:#555; }
+    .boot-line .dot{ background:#555; box-shadow:none; animation:none; }
+    h1{ color:#0a0e12; }
+    .role-title{ color:#0a0e12; }
+    .role-org{ color:#8a5a00; }
+    .summary, .timeline, .role-body{ display:block !important; opacity:1; transform:none; }
+    .summary{ background:#f7f7f7; border-color:#ddd; border-left-color:#999; }
+    .role .note{ background:#f7f7f7; border-color:#ddd; }
+    .chip, .tag{ background:#fafafa; border-color:#ddd; color:#333; opacity:1; transform:none; }
+    .timeline::before{ background:#ccc; }
+    .timeline::after{ display:none; }
+    .role::before{ background:#fff; border-color:#999; }
+    .role.current::before{ box-shadow:none; animation:none; }
+    section{ page-break-inside:avoid; }
+    a{ color:inherit; text-decoration:none; }
+    .sec-label .ind, .role-title .ind{ display:none; }
+    .cursor-blk{ display:none; }
+    .reveal{ opacity:1 !important; transform:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()" aria-label="Download as PDF">
+  ⬇ <span class="lbl">Save as PDF</span>
+</button>
+
+<div class="wrap">
+
+  <header>
+    <div class="boot-line reveal" style="--d:.05s"><span class="dot"></span>system status: active — 20+ yrs uptime</div>
+    <h1 class="reveal" style="--d:.15s">Milan Ilić</h1>
+    <p class="role-line reveal" style="--d:.25s">IT Business Analyst<span class="sep">/</span>Full-Stack Developer</p>
+    <div class="meta-row reveal" style="--d:.35s">
+      <span class="chip"><span class="k">loc</span> Nova Pazova, Serbia</span>
+      <a class="chip" href="https://www.linkedin.com/in/milan-ilic-95907935/" target="_blank" rel="noopener"><span class="k">in</span> linkedin.com/in/milan-ilic-95907935</a>
+      <a class="chip" href="https://github.com/milanilic-cmd" target="_blank" rel="noopener"><span class="k">gh</span> github.com/milanilic-cmd</a>
+    </div>
+  </header>
+
+  <section id="summary">
+    <button class="sec-label" data-toggle="summaryBody" aria-expanded="false" aria-controls="summaryBody">
+      <b>01</b>&nbsp;<span class="lbl-text">Summary</span>&nbsp;<span class="ind">[+]</span>
+    </button>
+    <div class="summary" id="summaryBody">
+      <p>I'm an <span class="hl">IT Business Analyst</span> at Alumil Yu Industry, bridging business needs and technology. Over the past 20 years I've evolved from IT infrastructure and systems administration into a hybrid role combining business analysis with full-stack software development.</p>
+      <p>On my own initiative — outside my formal role — I've designed, built, and now maintain an internal platform using <span class="hl">FastAPI, PostgreSQL, and React</span>. It supports real-time PLC monitoring for our manufacturing line, maintenance tracking, gate security, and fleet management — replacing manual, Excel-based processes with centralized applications used daily across multiple departments.</p>
+      <p>Along the way, I've also taken on solution architecture and software development responsibilities, turning operational challenges into practical software solutions — translating business requirements into working systems, end to end, from database design and APIs to industrial communication over EtherNet/IP.</p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <button class="sec-label" data-toggle="timelineBody" aria-expanded="false" aria-controls="timelineBody">
+      <b>02</b>&nbsp;<span class="lbl-text">Experience</span>&nbsp;<span class="ind">[+]</span>
+    </button>
+    <div class="timeline" id="timelineBody">
+
+      <div class="role current">
+        <div class="role-head">
+          <span class="role-title"><span class="ind"></span>IT Business Analyst</span>
+          <span class="role-date">Mar 2020 — Present · 6 yrs 6 mos</span>
+        </div>
+        <div class="role-org">Alumil Yu Industry · Full-time <span class="loc">— Nova Pazova</span></div>
+        <div class="role-body" id="rb-analyst">
+        <ul>
+          <li>Primary liaison between business stakeholders and technology teams / IT vendors, translating requirements into functional and non-functional specifications</li>
+          <li>Produce estimates based on system impact of business requirements; document and manage change requests</li>
+          <li>Troubleshoot problems, document solutions, and tailor requirements to the best fit with existing system functionality</li>
+          <li>Assist stakeholders with prioritization and phasing; review IT vendor deliverables for quality and compliance</li>
+        </ul>
+        <div class="note"><b>Self-initiated:</b> designed, built, and maintain an internal platform (FastAPI, PostgreSQL, React) covering fleet management, gate security, maintenance tracking, and real-time PLC monitoring — taken from requirement through to deployed, production software.</div>
+        </div>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <button class="role-title" data-toggle="rb-sysadmin" aria-expanded="false" aria-controls="rb-sysadmin">
+            <span class="ind">[+]</span>IT System Administrator
+          </button>
+          <span class="role-date">Jul 2005 — Apr 2020 · 14 yrs 10 mos</span>
+        </div>
+        <div class="role-org">Alumil Yu Industry a.d. · Full-time <span class="loc">— Nova Pazova</span></div>
+        <div class="role-body" id="rb-sysadmin">
+        <ul>
+          <li>Designed and built LAN/WAN infrastructure across industrial buildings, including a VPN link to the parent company in Greece and connections to remote buildings and warehouses</li>
+          <li>Deployed and maintained business-critical systems: ERP, WMS with barcode/label infrastructure, VoIP telephony (Cisco BE6000), weighbridge, working-time recording, and fiscal printers</li>
+          <li>Procured, installed, and maintained video surveillance and alarm monitoring systems</li>
+          <li>Managed computer hardware and database maintenance — procurement, servicing, backups</li>
+          <li>Managed contracts with ISPs and mobile / telephone operators</li>
+        </ul>
+        </div>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <button class="role-title" data-toggle="rb-perpetuum" aria-expanded="false" aria-controls="rb-perpetuum">
+            <span class="ind">[+]</span>IT Technician
+          </button>
+          <span class="role-date">Oct 2004 — Jun 2005 · 9 mos</span>
+        </div>
+        <div class="role-org">Perpetuum · Full-time <span class="loc">— Belgrade, Serbia</span></div>
+        <div class="role-body" id="rb-perpetuum">
+        <ul>
+          <li>Provided network installation, computer sales, and technical service for small businesses, schools (computer labs), NGOs, embassies, and travel agencies</li>
+        </ul>
+        </div>
+      </div>
+
+      <div class="role">
+        <div class="role-head">
+          <button class="role-title" data-toggle="rb-pcgaming" aria-expanded="false" aria-controls="rb-pcgaming">
+            <span class="ind">[+]</span>IT Support / Network Technician
+          </button>
+          <span class="role-date">Mar 2002 — Aug 2004 · 2 yrs 6 mos</span>
+        </div>
+        <div class="role-org">PC Gaming Club · Self-employed <span class="loc">— Nova Pazova, Serbia</span></div>
+        <div class="role-body" id="rb-pcgaming">
+        <ul>
+          <li>Set up and maintained the club's first computer network, ensuring stable, low-latency LAN performance for gaming PCs, along with daily technical upkeep of the hardware</li>
+        </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="sec-label"><b>03</b>&nbsp;Tech Stack</div>
+
+    <div class="stack-group">
+      <h3>Core Development</h3>
+      <div class="tags" data-tw-tags>
+        <span class="tag">FastAPI</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">React</span>
+        <span class="tag">Vite</span>
+        <span class="tag">Python</span>
+        <span class="tag">REST APIs</span>
+      </div>
+    </div>
+
+    <div class="stack-group">
+      <h3>Industrial &amp; Infrastructure</h3>
+      <div class="tags" data-tw-tags>
+        <span class="tag amber">EtherNet/IP</span>
+        <span class="tag amber">Allen-Bradley PLC</span>
+        <span class="tag amber">LAN / WAN Design</span>
+        <span class="tag amber">VPN</span>
+        <span class="tag amber">Active Directory</span>
+        <span class="tag amber">VoIP (Cisco BE6000)</span>
+      </div>
+    </div>
+
+    <div class="stack-group">
+      <h3>Business &amp; Process</h3>
+      <div class="tags" data-tw-tags>
+        <span class="tag">Business Analysis</span>
+        <span class="tag">Requirements Specification</span>
+        <span class="tag">ERP / WMS</span>
+        <span class="tag">Vendor Management</span>
+        <span class="tag">Change Management</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Milan Ilić — CV, updated August 2026</span>
+    <span><a href="https://www.linkedin.com/in/milan-ilic-95907935/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/milanilic-cmd" target="_blank" rel="noopener">GitHub</a></span>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ============ generic recursive typewriter ============ */
+  function typeInto(root, opts){
+    opts = opts || {};
+    var speed = opts.speed || 9;
+    var original = root.cloneNode(true);
+    var queue = [];
+    function walk(srcNode, destParent){
+      srcNode.childNodes.forEach(function(child){
+        if (child.nodeType === 3){
+          queue.push({ text: child.textContent, parent: destParent });
+        } else if (child.nodeType === 1){
+          var clone = document.createElement(child.tagName);
+          for (var i=0;i<child.attributes.length;i++){
+            var a = child.attributes[i];
+            clone.setAttribute(a.name, a.value);
+          }
+          queue.push({ openEl: clone, parent: destParent });
+          walk(child, clone);
+        }
+      });
+    }
+    walk(original, root);
+    root.innerHTML = '';
+
+    if (reduced){
+      queue.forEach(function(item){
+        if (item.openEl){ item.parent.appendChild(item.openEl); }
+        else { item.parent.appendChild(document.createTextNode(item.text)); }
+      });
+      if (opts.onDone) opts.onDone();
+      return;
+    }
+
+    var cursor = document.createElement('span');
+    cursor.className = 'cursor-blk';
+    var qi = 0;
+    function moveCursor(){ root.appendChild(cursor); }
+    function step(){
+      if (qi >= queue.length){ cursor.remove(); if (opts.onDone) opts.onDone(); return; }
+      var item = queue[qi++];
+      if (item.openEl){ item.parent.appendChild(item.openEl); moveCursor(); step(); return; }
+      var text = item.text, i = 0;
+      var node = document.createTextNode('');
+      item.parent.appendChild(node);
+      moveCursor();
+      var iv = setInterval(function(){
+        i++;
+        node.textContent = text.slice(0, i);
+        moveCursor();
+        if (i >= text.length){ clearInterval(iv); step(); }
+      }, speed);
+    }
+    step();
+  }
+
+  /* ============ header stagger reveal on load ============ */
+  document.querySelectorAll('header .reveal').forEach(function(el){ el.classList.add('visible'); });
+
+  /* ============ click-to-expand + type toggles ============ */
+  function wireToggle(trigger, contentEl, opts){
+    opts = opts || {};
+    var typed = false;
+    trigger.addEventListener('click', function(){
+      var willOpen = !contentEl.classList.contains('open');
+      if (willOpen){
+        contentEl.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+        var indEl = trigger.querySelector('.ind');
+        if (indEl) indEl.textContent = '[-]';
+        if (!typed){ typed = true; typeInto(contentEl, { speed: opts.speed || 9 }); }
+      } else {
+        contentEl.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+        var indEl2 = trigger.querySelector('.ind');
+        if (indEl2) indEl2.textContent = '[+]';
+      }
+    });
+  }
+  document.querySelectorAll('[data-toggle]').forEach(function(trigger){
+    var target = document.getElementById(trigger.getAttribute('data-toggle'));
+    if (target) wireToggle(trigger, target);
+  });
+
+  /* current role: type immediately the first time experience section opens */
+  var analystBody = document.getElementById('rb-analyst');
+  var analystTyped = false;
+  var expTrigger = document.querySelector('[data-toggle="timelineBody"]');
+  expTrigger.addEventListener('click', function(){
+    if (!analystTyped && document.getElementById('timelineBody').classList.contains('open')){
+      analystTyped = true;
+      typeInto(analystBody, { speed:9 });
+    }
+  });
+
+  /* ============ scroll reveal: sec-labels + stack tags ============ */
+  document.querySelectorAll('.tags').forEach(function(group){
+    group.querySelectorAll('.tag').forEach(function(el, i){
+      el.style.setProperty('--td', (i * 0.05) + 's');
+    });
+  });
+
+  var revealTargets = document.querySelectorAll('.sec-label, .tag');
+  if (reduced){
+    revealTargets.forEach(function(el){ el.classList.add('visible'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.15, rootMargin:'0px 0px -8% 0px' });
+    revealTargets.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ============ animated trace fill along the experience timeline ============ */
+  var timeline = document.getElementById('timelineBody');
+  function updateTrace(){
+    if (!timeline) return;
+    var rect = timeline.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var total = rect.height;
+    var visible = Math.min(Math.max(vh * 0.75 - rect.top, 0), total);
+    var pct = total ? (visible / total) * 100 : 0;
+    timeline.style.setProperty('--trace', pct + '%');
+  }
+  if (!reduced){
+    window.addEventListener('scroll', updateTrace, { passive:true });
+    window.addEventListener('resize', updateTrace);
+  }
+  updateTrace();
+})();
+</script>
+
+</body>
+</html>
